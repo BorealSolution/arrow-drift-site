@@ -3,39 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arrow Drift by BorealSolution</title>
-  <meta name="description" content="Arrow Drift: A relaxing neon arrow puzzle game.">
+  <title>Arrow Drift: a relaxing arrow puzzle game for Android</title>
+  <meta name="description" content="Tap glowing arrows out of neon mazes. 500 mazes draw a picture: a unicorn, a cat, a teacup. Free on Google Play, with ads.">
+  <link rel="canonical" href="https://borealsolution.github.io/arrow-drift-site/">
+  <link rel="icon" href="img/icon.png">
+  <meta name="theme-color" content="#14153a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Arrow Drift: mazes that draw pictures">
+  <meta property="og:description" content="Tap glowing arrows out of neon mazes. Free on Google Play, with ads.">
+  <meta property="og:url" content="https://borealsolution.github.io/arrow-drift-site/">
+  <meta property="og:image" content="https://borealsolution.github.io/arrow-drift-site/img/share.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MobileApplication","name":"Arrow Drift: Arrow Puzzle Game","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://borealsolution.github.io/arrow-drift-site/img/icon.png","installUrl":"https://play.google.com/store/apps/details?id=io.github.borealsolution.arrowdrift"}
+  </script>
   <style>
-    :root { color-scheme: dark; }
+    @font-face { font-family: Nunito; font-weight: 600; src: url(fonts/Nunito-normal-600.woff2) format("woff2"); font-display: swap; }
+    @font-face { font-family: Nunito; font-weight: 900; src: url(fonts/Nunito-normal-900.woff2) format("woff2"); font-display: swap; }
+    @font-face { font-family: "Instrument Serif"; font-style: italic; src: url(fonts/InstrumentSerif-italic-400.woff2) format("woff2"); font-display: swap; }
+    :root { color-scheme: dark; --night: #14153a; --coral: #ff8a94; --text: #f4f0ff; --dim: #bdb8de; }
     * { box-sizing: border-box; }
-    html, body { background: #1b1440; }
-    body { margin: 0; color: #f1eefc; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 1rem; line-height: 1.65; -webkit-text-size-adjust: 100%; }
-    main { max-width: 720px; margin: 0 auto; padding: 32px 16px 56px; }
-    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; color: #8ef6ff; }
-    h2 { font-size: 1.25rem; margin: 32px 0 8px; color: #c9b8ff; }
-    p, li { color: #e4dffa; }
-    ul { padding-left: 1.25rem; }
-    li { margin-bottom: 6px; }
-    a { color: #8ef6ff; word-break: break-word; }
-    nav { margin: 24px 0 8px; display: flex; flex-wrap: wrap; gap: 12px 20px; }
-    nav a { font-weight: 600; }
-    .tagline { font-size: 1.15rem; color: #e4dffa; margin: 8px 0 0; }
-    .meta { color: #a79fd0; font-size: 0.9rem; }
-    footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #3a2f6b; color: #a79fd0; font-size: 0.9rem; }
+    body { margin: 0; background: var(--night); color: var(--text); font: 600 1.0625rem/1.6 Nunito, system-ui, sans-serif; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header { display: flex; align-items: center; gap: 12px; padding: 24px 0; font-weight: 900; }
+    header img { border-radius: 10px; }
+    .hero { display: grid; gap: 32px; align-items: center; padding-bottom: 56px; border-bottom: 4px solid var(--coral); }
+    .hero > img { width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+    h1, h2 { font-weight: 900; line-height: 1.08; margin: 0; text-wrap: balance; }
+    h1 { font-size: clamp(2.6rem, 8vw, 4.4rem); }
+    h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); }
+    em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; color: var(--coral); font-size: 1.08em; }
+    p { color: var(--dim); max-width: 34em; margin: 16px 0 0; }
+    .get { display: inline-block; margin-top: 28px; padding: 15px 30px; border-radius: 999px; background: var(--coral); color: #1c1233; font-weight: 900; text-decoration: none; }
+    .get:hover { background: #ffa3ab; }
+    a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .note { font-size: .9rem; margin-top: 12px; }
+    section { padding: 56px 0 0; }
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+    .shots img { width: 100%; height: auto; border-radius: 16px; display: block; }
+    footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid #34356a; color: var(--dim); font-size: .95rem; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+    footer a { color: var(--text); }
+    @media (min-width: 760px) { .hero { grid-template-columns: 1.1fr .9fr; } }
+    @media (max-width: 560px) { .shots { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; } .shots img { scroll-snap-align: start; } }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Arrow Drift</h1>
-    <p class="tagline">A relaxing neon arrow puzzle game</p>
-    <p class="meta">Developed by BorealSolution</p>
-
-    <nav>
+  <div class="wrap">
+    <header><img src="img/icon.png" width="44" height="44" alt=""> Arrow Drift</header>
+    <main>
+      <div class="hero">
+        <div>
+          <h1>Mazes that draw <em>pictures</em></h1>
+          <p>Every line is an arrow. Tap one and it slides away, if its path is clear. Tap a blocked one and you lose a heart.</p>
+          <a class="get" href="https://play.google.com/store/apps/details?id=io.github.borealsolution.arrowdrift&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dreferral%26utm_campaign%3Dlanding">Get it on Google Play</a>
+          <p class="note">Free for Android. Contains ads.</p>
+        </div>
+        <img src="img/unicorn.webp" alt="A unicorn drawn entirely from glowing arrows, taken from a level in the game" width="784" height="1100">
+      </div>
+      <section>
+        <h2>500 pictures to <em>collect</em></h2>
+        <p>Three picture puzzles are free once you reach level 5. Unlock the rest with coins you earn by playing. From level 18 there is also a new puzzle every day.</p>
+        <div class="shots">
+          <img src="img/shot3.webp" width="540" height="960" loading="lazy" alt="A unicorn puzzle on the board">
+          <img src="img/shot4.webp" width="540" height="960" loading="lazy" alt="The collection screen with picture puzzles">
+          <img src="img/shot5.webp" width="540" height="960" loading="lazy" alt="Level 80, a dense super hard maze">
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>&copy; BorealSolution</span>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Service</a>
-    </nav>
-
-    <footer>&copy; BorealSolution</footer>
-  </main>
+    </footer>
+  </div>
 </body>
 </html>

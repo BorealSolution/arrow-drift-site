@@ -30,7 +30,17 @@
     header { display: flex; align-items: center; gap: 12px; padding: 24px 0; font-weight: 900; }
     header img { border-radius: 10px; }
     .hero { display: grid; gap: 32px; align-items: center; padding-bottom: 56px; border-bottom: 4px solid var(--coral); }
-    .hero > img { width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+    #play { position: relative; width: 100%; max-width: 440px; margin: 0 auto; }
+    #play > img, #play canvas { display: block; width: 100%; height: auto; aspect-ratio: 784 / 1100; touch-action: manipulation; cursor: pointer; }
+    #play [hidden] { display: none; }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .hearts { color: var(--coral); font-size: 1.3rem; letter-spacing: 2px; }
+    button { min-height: 44px; padding: 0 16px; border: 2px solid #5a5b9c; border-radius: 999px; background: none; color: var(--text); font: 900 .95rem Nunito, system-ui, sans-serif; cursor: pointer; }
+    button:hover { border-color: var(--coral); }
+    button:disabled { opacity: .45; cursor: default; }
+    .end { position: absolute; left: 0; right: 0; top: 26%; padding: 26px 22px; border-radius: 24px; background: #1d1e4df5; text-align: center; }
+    .end p { margin: 0; color: var(--text); font-weight: 900; font-size: 1.25rem; line-height: 1.3; text-wrap: balance; }
+    .end .get { margin: 20px 0 12px; }
     h1, h2 { font-weight: 900; line-height: 1.08; margin: 0; text-wrap: balance; }
     h1 { font-size: clamp(2.6rem, 8vw, 4.4rem); }
     h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); }
@@ -38,7 +48,7 @@
     p { color: var(--dim); max-width: 34em; margin: 16px 0 0; }
     .get { display: inline-block; margin-top: 28px; padding: 15px 30px; border-radius: 999px; background: var(--coral); color: #1c1233; font-weight: 900; text-decoration: none; }
     .get:hover { background: #ffa3ab; }
-    a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .note { font-size: .9rem; margin-top: 12px; }
     section { padding: 56px 0 0; }
     .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
@@ -56,11 +66,23 @@
       <div class="hero">
         <div>
           <h1>Mazes that draw <em>pictures</em></h1>
-          <p>Every line is an arrow. Tap one and it slides away, if its path is clear. Tap a blocked one and you lose a heart.</p>
+          <p>Every line is an arrow. Tap one and it slides away, if its path is clear. Tap a blocked one and you lose a heart. Try it on this unicorn.</p>
           <a class="get" href="https://play.google.com/store/apps/details?id=io.github.borealsolution.arrowdrift&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dreferral%26utm_campaign%3Dlanding">Get it on Google Play</a>
           <p class="note">Free for Android. Contains ads.</p>
         </div>
-        <img src="img/unicorn.webp" alt="A unicorn drawn entirely from glowing arrows, taken from a level in the game" width="784" height="1100">
+        <div id="play">
+          <img src="img/unicorn.webp" alt="A unicorn drawn entirely from glowing arrows, taken from a level in the game" width="784" height="1100">
+          <div class="bar" hidden>
+            <span class="hearts" role="img"></span>
+            <span class="left"></span>
+            <button class="hint" type="button">Show me one</button>
+          </div>
+          <div class="end" role="status" hidden>
+            <p></p>
+            <a class="get" href="https://play.google.com/store/apps/details?id=io.github.borealsolution.arrowdrift&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dreferral%26utm_campaign%3Dplayable">Keep playing on Android</a>
+            <button class="again" type="button">Try again</button>
+          </div>
+        </div>
       </div>
       <section>
         <h2>500 pictures to <em>collect</em></h2>
@@ -78,5 +100,6 @@
       <a href="terms.html">Terms of Service</a>
     </footer>
   </div>
+  <script src="play.js" defer></script>
 </body>
 </html>

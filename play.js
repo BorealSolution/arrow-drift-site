@@ -56,9 +56,15 @@
   const ctx = canvas.getContext("2d");
   const $ = (n) => root.querySelector(n);
   const bar = $(".bar"), left = $(".left"), hearts = $(".hearts"), end = $(".end"), endText = $(".end p"), hint = $(".hint");
+  const T = window.ARROW_TEXT || { // the translated pages bring their own
+    label: "Playable puzzle: a unicorn made of 156 arrows. The Show me one button marks an arrow that can leave.",
+    one: "1 arrow left", many: "# arrows left", hearts: "# of 3 hearts left",
+    won: "You cleared the unicorn. 499 more pictures are in the game.",
+    lost: "Out of hearts, with # arrows to go.",
+  };
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   canvas.setAttribute("role", "img");
-  canvas.setAttribute("aria-label", "Playable puzzle: a unicorn made of 156 arrows. The Show me one button marks an arrow that can leave.");
+  canvas.setAttribute("aria-label", T.label);
   $("img").replaceWith(canvas);
   bar.hidden = false;
 
@@ -125,14 +131,14 @@
   function paint() { if (!raf) raf = requestAnimationFrame(frame); }
 
   function status() {
-    left.textContent = game.idle.size === 1 ? "1 arrow left" : game.idle.size + " arrows left";
+    left.textContent = game.idle.size === 1 ? T.one : T.many.replace("#", game.idle.size);
     hearts.textContent = "♥".repeat(game.hearts) + "♡".repeat(HEARTS - game.hearts);
-    hearts.setAttribute("aria-label", game.hearts + " of " + HEARTS + " hearts left");
+    hearts.setAttribute("aria-label", T.hearts.replace("#", game.hearts));
     const won = !game.idle.size, lost = !game.hearts;
     end.hidden = !won && !lost;
     hint.disabled = won || lost;
-    if (won) endText.textContent = "You cleared the unicorn. 499 more pictures are in the game.";
-    if (lost) endText.textContent = "Out of hearts, with " + game.idle.size + " arrows to go.";
+    if (won) endText.textContent = T.won;
+    if (lost) endText.textContent = T.lost.replace("#", game.idle.size);
   }
   function tap(id) {
     marked = null;

@@ -6,6 +6,10 @@
   <title>Arrow Drift: a relaxing arrow puzzle game for Android</title>
   <meta name="description" content="Tap glowing arrows out of neon mazes. 500 mazes draw a picture: a unicorn, a cat, a teacup. Free on Google Play, with ads.">
   <link rel="canonical" href="https://borealsolution.github.io/arrow-drift-site/">
+  <link rel="alternate" hreflang="en" href="https://borealsolution.github.io/arrow-drift-site/">
+  <link rel="alternate" hreflang="pt-BR" href="https://borealsolution.github.io/arrow-drift-site/pt/">
+  <link rel="alternate" hreflang="es" href="https://borealsolution.github.io/arrow-drift-site/es/">
+  <link rel="alternate" hreflang="x-default" href="https://borealsolution.github.io/arrow-drift-site/">
   <link rel="icon" href="img/icon.png">
   <meta name="theme-color" content="#14153a">
   <meta property="og:type" content="website">
@@ -29,7 +33,7 @@
     .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
     header { display: flex; align-items: center; gap: 12px; padding: 24px 0; font-weight: 900; }
     header img { border-radius: 10px; }
-    .hero { display: grid; gap: 32px; align-items: center; padding-bottom: 56px; border-bottom: 4px solid var(--coral); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; padding-bottom: 56px; border-bottom: 4px solid var(--coral); }
     #play { position: relative; width: 100%; max-width: 440px; margin: 0 auto; }
     #play > img, #play canvas { display: block; width: 100%; height: auto; aspect-ratio: 784 / 1100; touch-action: manipulation; cursor: pointer; }
     #play [hidden] { display: none; }
@@ -56,6 +60,7 @@
     footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid #34356a; color: var(--dim); font-size: .95rem; display: flex; flex-wrap: wrap; gap: 8px 24px; }
     footer a { color: var(--text); }
     @media (min-width: 760px) { .hero { grid-template-columns: 1.1fr .9fr; } }
+    @media (max-width: 420px) { .bar { gap: 8px; font-size: .9rem; } .bar .hearts { font-size: 1.1rem; letter-spacing: 0; } .bar button { padding: 0 11px; font-size: .85rem; } }
     @media (max-width: 560px) { .shots { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; } .shots img { scroll-snap-align: start; } }
   </style>
 </head>
@@ -98,6 +103,8 @@
       <span>&copy; BorealSolution</span>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Service</a>
+      <a href="pt/" hreflang="pt-BR" lang="pt-BR">Português</a>
+      <a href="es/" hreflang="es" lang="es">Español</a>
     </footer>
   </div>
   <script src="play.js" defer></script>

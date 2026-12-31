@@ -33,6 +33,7 @@
     .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
     header { display: flex; align-items: center; gap: 12px; padding: 24px 0; font-weight: 900; }
     header img { border-radius: 10px; }
+    .day { margin-left: auto; padding: 10px 0; color: var(--coral); }
     .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; padding-bottom: 56px; border-bottom: 4px solid var(--coral); }
     #play { position: relative; width: 100%; max-width: 440px; margin: 0 auto; }
     #play > img, #play canvas { display: block; width: 100%; height: auto; aspect-ratio: 784 / 1100; touch-action: manipulation; cursor: pointer; }
@@ -66,7 +67,7 @@
 </head>
 <body>
   <div class="wrap">
-    <header><img src="../img/icon.png" width="44" height="44" alt=""> Arrow Drift</header>
+    <header><img src="../img/icon.png" width="44" height="44" alt=""> Arrow Drift <a class="day" href="daily/">Puzle del día</a></header>
     <main>
       <div class="hero">
         <div>
@@ -108,6 +109,6 @@
     </footer>
   </div>
   <script>window.ARROW_TEXT = {"label": "Puzle jugable: un unicornio hecho de 156 flechas. El botón Mostrar una marca una flecha que puede salir.", "one": "Queda 1 flecha", "many": "Quedan # flechas", "hearts": "# de 3 corazones", "won": "Completaste el unicornio. El juego tiene 499 dibujos más.", "lost": "Sin corazones. Flechas que faltaban: #."};</script>
-  <script src="../play.js" defer></script>
+  <script src="../play.js?v=2" defer></script>
 </body>
 </html>
